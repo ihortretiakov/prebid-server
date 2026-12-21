@@ -4,9 +4,9 @@
   "description": "A schema which validates params accepted by the CAS.AI adapter",
   "type": "object",
   "properties": {
-    "supplyId": {
+    "supplyid": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9_-]{1,63}$",
+      "pattern": "^[0-9a-zA-Z]{1,30}$",
       "description": "Supply ID provided by CAS.AI"
     },
     "region": {
@@ -15,5 +15,5 @@
       "description": "CAS.AI data center to send the requests to, provided by CAS.AI with the supply ID"
     }
   },
-  "required": ["supplyId", "region"]
+  "required": ["supplyid", "region"]
 }

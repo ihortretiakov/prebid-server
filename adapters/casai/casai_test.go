@@ -14,7 +14,7 @@ import (
 	"github.com/prebid/prebid-server/v4/openrtb_ext"
 )
 
-const testEndpoint = "https://{{.Region}}-{{.SupplyId}}.test.endpoint.com/?supplyId={{.SupplyId}}"
+const testEndpoint = "https://lb-{{.Region}}.test.endpoint.com?supplyId={{.SupplyId}}"
 
 func TestJsonSamples(t *testing.T) {
 	bidder, buildErr := Builder(openrtb_ext.BidderCasai, config.Adapter{Endpoint: testEndpoint}, config.Server{})
@@ -42,7 +42,7 @@ func TestMakeRequestsKeepsIncomingRequest(t *testing.T) {
 			ID:     "imp-1",
 			Banner: &openrtb2.Banner{Format: []openrtb2.Format{{W: 300, H: 250}}},
 			Video:  &openrtb2.Video{MIMEs: []string{"video/mp4"}},
-			Ext:    json.RawMessage(`{"bidder":{"supplyId":"test-supply-id","region":"us"},"gpid":"/1/slot"}`),
+			Ext:    json.RawMessage(`{"bidder":{"supplyid":"testSupplyId1","region":"us"},"gpid":"/1/slot"}`),
 		}},
 	}
 	before, err := json.Marshal(request)

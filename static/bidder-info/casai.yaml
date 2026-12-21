@@ -1,8 +1,11 @@
 # {{.Region}} comes from the casai.region imp param: us, eu or sgp.
-endpoint: "https://{{.Region}}-{{.SupplyId}}.cas-ads.xyz/?supplyId={{.SupplyId}}"
+endpoint: "https://lb-{{.Region}}.cas-ads.xyz?supplyId={{.SupplyId}}"
+geoscope:
+  - global
 maintainer:
   email: "prebid@cas.ai"
 gvlVendorID: 1544
+modifyingVastXmlAllowed: true
 openrtb:
   version: 2.6
 endpointCompression: gzip

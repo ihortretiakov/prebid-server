@@ -190,11 +190,6 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 		}}
 	}
 
-	var sentRequest openrtb2.BidRequest
-	if err := jsonutil.Unmarshal(requestData.Body, &sentRequest); err != nil {
-		return nil, []error{err}
-	}
-
 	bidderResponse := adapters.NewBidderResponseWithBidsCapacity(1)
 	if response.Cur != "" {
 		bidderResponse.Currency = response.Cur
@@ -203,7 +198,7 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 	var errs []error
 	for seatBid := range iterutil.SlicePointerValues(response.SeatBid) {
 		for bid := range iterutil.SlicePointerValues(seatBid.Bid) {
-			bidType, err := getBidType(bid, sentRequest.Imp)
+			bidType, err := getBidType(bid, requestData)
 			if err != nil {
 				errs = append(errs, err)
 				continue
@@ -221,8 +216,9 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 }
 
 // getBidType reads the media type from bid.mtype. A response without it gets the media type of the
-// impression in the sent request, which always has exactly one.
-func getBidType(bid *openrtb2.Bid, sentImps []openrtb2.Imp) (openrtb_ext.BidType, error) {
+// impression in the sent request, which always has exactly one. The CAS.AI exchange sets mtype, so
+// the sent request is parsed only when it is missing.
+func getBidType(bid *openrtb2.Bid, requestData *adapters.RequestData) (openrtb_ext.BidType, error) {
 	switch bid.MType {
 	case openrtb2.MarkupBanner:
 		return openrtb_ext.BidTypeBanner, nil
@@ -231,7 +227,7 @@ func getBidType(bid *openrtb2.Bid, sentImps []openrtb2.Imp) (openrtb_ext.BidType
 	case openrtb2.MarkupNative:
 		return openrtb_ext.BidTypeNative, nil
 	case 0:
-		return getSentMediaType(bid, sentImps)
+		return getSentMediaType(bid, requestData)
 	default:
 		return "", &errortypes.BadServerResponse{
 			Message: fmt.Sprintf("unsupported mtype %d for impression %s", bid.MType, bid.ImpID),
@@ -239,8 +235,15 @@ func getBidType(bid *openrtb2.Bid, sentImps []openrtb2.Imp) (openrtb_ext.BidType
 	}
 }
 
-func getSentMediaType(bid *openrtb2.Bid, sentImps []openrtb2.Imp) (openrtb_ext.BidType, error) {
-	for imp := range iterutil.SlicePointerValues(sentImps) {
+func getSentMediaType(bid *openrtb2.Bid, requestData *adapters.RequestData) (openrtb_ext.BidType, error) {
+	var sentRequest struct {
+		Imp []openrtb2.Imp `json:"imp"`
+	}
+	if err := jsonutil.Unmarshal(requestData.Body, &sentRequest); err != nil {
+		return "", err
+	}
+
+	for imp := range iterutil.SlicePointerValues(sentRequest.Imp) {
 		if imp.ID != bid.ImpID {
 			continue
 		}

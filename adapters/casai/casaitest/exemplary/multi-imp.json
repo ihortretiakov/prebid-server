@@ -22,7 +22,7 @@
         },
         "ext": {
           "bidder": {
-            "supplyId": "test-supply-id",
+            "supplyid": "testSupplyId1",
             "region": "us"
           }
         }
@@ -42,7 +42,7 @@
         },
         "ext": {
           "bidder": {
-            "supplyId": "other-supply-id",
+            "supplyid": "otherSupplyId2",
             "region": "sgp"
           }
         }
@@ -52,7 +52,7 @@
   "httpCalls": [
     {
       "expectedRequest": {
-        "uri": "https://us-test-supply-id.test.endpoint.com/?supplyId=test-supply-id",
+        "uri": "https://lb-us.test.endpoint.com?supplyId=testSupplyId1",
         "headers": {
           "Content-Type": [
             "application/json;charset=utf-8"
@@ -120,7 +120,7 @@
     },
     {
       "expectedRequest": {
-        "uri": "https://sgp-other-supply-id.test.endpoint.com/?supplyId=other-supply-id",
+        "uri": "https://lb-sgp.test.endpoint.com?supplyId=otherSupplyId2",
         "headers": {
           "Content-Type": [
             "application/json;charset=utf-8"

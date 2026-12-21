@@ -35,9 +35,10 @@ func TestInvalidParams(t *testing.T) {
 }
 
 var validParams = []string{
-	`{"supplyId": "NID52iOxXk53mKpg7pW4", "region": "us"}`,
-	`{"supplyId": "test-supply-id", "region": "eu"}`,
-	`{"supplyId": "test_supply_id", "region": "sgp"}`,
+	`{"supplyid": "NID52iOxXk53mKpg7pW4", "region": "us"}`,
+	`{"supplyid": "d2giok5jrphilkxtxdmn", "region": "eu"}`,
+	`{"supplyid": "A", "region": "sgp"}`,
+	`{"supplyid": "` + strings.Repeat("a", 30) + `", "region": "us"}`,
 }
 
 var invalidParams = []string{
@@ -47,17 +48,19 @@ var invalidParams = []string{
 	`5`,
 	`[]`,
 	`{}`,
-	`{"supplyId": "test-supply-id"}`,
+	`{"supplyid": "testSupplyId1"}`,
 	`{"region": "us"}`,
-	`{"supplyId": "", "region": "us"}`,
-	`{"supplyId": 42, "region": "us"}`,
-	`{"supplyId": null, "region": "us"}`,
-	`{"supplyId": "a.b", "region": "us"}`,
-	`{"supplyId": "a b", "region": "us"}`,
-	`{"supplyId": "a&b=c", "region": "us"}`,
-	`{"supplyId": "` + strings.Repeat("a", 64) + `", "region": "us"}`,
-	`{"supplyId": "test-supply-id", "region": "asia"}`,
-	`{"supplyId": "test-supply-id", "region": "US"}`,
-	`{"supplyId": "test-supply-id", "region": ""}`,
-	`{"supplyid": "wrong-case", "region": "us"}`,
+	`{"supplyid": "", "region": "us"}`,
+	`{"supplyid": 42, "region": "us"}`,
+	`{"supplyid": null, "region": "us"}`,
+	`{"supplyid": "a-b", "region": "us"}`,
+	`{"supplyid": "a_b", "region": "us"}`,
+	`{"supplyid": "a.b", "region": "us"}`,
+	`{"supplyid": "a b", "region": "us"}`,
+	`{"supplyid": "a&b=c", "region": "us"}`,
+	`{"supplyid": "` + strings.Repeat("a", 31) + `", "region": "us"}`,
+	`{"supplyid": "testSupplyId1", "region": "asia"}`,
+	`{"supplyid": "testSupplyId1", "region": "US"}`,
+	`{"supplyid": "testSupplyId1", "region": ""}`,
+	`{"supplyId": "testSupplyId1", "region": "us"}`,
 }
