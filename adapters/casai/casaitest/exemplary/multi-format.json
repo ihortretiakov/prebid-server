@@ -239,7 +239,7 @@
                   "id": "bid-imp-1",
                   "impid": "imp-1",
                   "price": 3,
-                  "adm": "{\"native\":{}}",
+                  "adm": "{\"native\":{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=${AUCTION_PRICE}&h=1\"]}}",
                   "crid": "crid-1",
                   "adomain": [
                     "advertiser.com"
@@ -300,7 +300,7 @@
             "id": "bid-imp-1",
             "impid": "imp-1",
             "price": 3,
-            "adm": "{\"native\":{}}",
+            "adm": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=3&h=1\"]}",
             "crid": "crid-1",
             "adomain": [
               "advertiser.com"

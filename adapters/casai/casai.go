@@ -204,6 +204,13 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 				continue
 			}
 
+			if bidType == openrtb_ext.BidTypeNative {
+				if err := unwrapNativeAdm(bid); err != nil {
+					errs = append(errs, err)
+					continue
+				}
+			}
+
 			resolvePriceMacro(bid)
 			bidderResponse.Bids = append(bidderResponse.Bids, &adapters.TypedBid{
 				Bid:     bid,
@@ -260,6 +267,24 @@ func getSentMediaType(bid *openrtb2.Bid, requestData *adapters.RequestData) (ope
 	return "", &errortypes.BadServerResponse{
 		Message: fmt.Sprintf("unable to find the media type of the bid for impression %s", bid.ImpID),
 	}
+}
+
+// unwrapNativeAdm replaces {"native": {...}} markup with the inner object. The CAS.AI exchange sends
+// the wrapper, but Prebid Server and Prebid.js read the assets from the top level.
+func unwrapNativeAdm(bid *openrtb2.Bid) error {
+	var markup struct {
+		Native json.RawMessage `json:"native"`
+	}
+	if err := jsonutil.Unmarshal([]byte(bid.AdM), &markup); err != nil {
+		return &errortypes.BadServerResponse{
+			Message: fmt.Sprintf("unable to parse the native adm for impression %s: %s", bid.ImpID, err.Error()),
+		}
+	}
+
+	if len(markup.Native) > 0 {
+		bid.AdM = string(markup.Native)
+	}
+	return nil
 }
 
 // resolvePriceMacro fills ${AUCTION_PRICE}, raw and URL-encoded, with the bid price. The CAS.AI
