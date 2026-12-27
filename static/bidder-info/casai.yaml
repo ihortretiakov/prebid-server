@@ -21,8 +21,6 @@ capabilities:
       - video
       - native
 userSync:
-  # nid is the fixed ID of the Prebid Server integration, the same for all hosts. CAS.AI must approve
-  # the domain of the host before the sync works. Contact the maintainer email to add it.
   redirect:
     url: "https://sync.thecas.xyz/sync?nid=cHJlYmlkLWNhc2Fp&gdpr={{.GDPR}}&gdpr_consent={{.GDPRConsent}}&us_privacy={{.USPrivacy}}&gpp={{.GPP}}&gpp_sid={{.GPPSID}}&rds={{.RedirectURL}}"
     userMacro: "[PARTNERID]"
