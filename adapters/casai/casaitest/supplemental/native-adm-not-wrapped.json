@@ -1,0 +1,121 @@
+{
+  "mockBidRequest": {
+    "id": "test-request-id",
+    "device": {
+      "ua": "test-user-agent",
+      "ip": "123.123.123.123"
+    },
+    "app": {
+      "bundle": "com.example.app",
+      "storeurl": "https://play.google.com/store/apps/details?id=com.example.app"
+    },
+    "imp": [
+      {
+        "id": "imp-1",
+        "native": {
+          "request": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"required\":1,\"title\":{\"len\":80}}]}",
+          "ver": "1.2"
+        },
+        "ext": {
+          "bidder": {
+            "supplyid": "testSupplyId1",
+            "region": "us"
+          }
+        }
+      }
+    ]
+  },
+  "httpCalls": [
+    {
+      "expectedRequest": {
+        "uri": "https://lb-us.test.endpoint.com?supplyId=testSupplyId1",
+        "headers": {
+          "Content-Type": [
+            "application/json;charset=utf-8"
+          ],
+          "Accept": [
+            "application/json"
+          ],
+          "User-Agent": [
+            "test-user-agent"
+          ],
+          "X-Forwarded-For": [
+            "123.123.123.123"
+          ]
+        },
+        "impIDs": [
+          "imp-1"
+        ],
+        "body": {
+          "id": "test-request-id",
+          "device": {
+            "ua": "test-user-agent",
+            "ip": "123.123.123.123"
+          },
+          "app": {
+            "bundle": "com.example.app",
+            "storeurl": "https://play.google.com/store/apps/details?id=com.example.app"
+          },
+          "imp": [
+            {
+              "id": "imp-1",
+              "native": {
+                "request": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"required\":1,\"title\":{\"len\":80}}]}",
+                "ver": "1.2"
+              }
+            }
+          ],
+          "cur": [
+            "USD"
+          ]
+        }
+      },
+      "mockResponse": {
+        "status": 200,
+        "body": {
+          "id": "test-request-id",
+          "cur": "USD",
+          "seatbid": [
+            {
+              "seat": "MTAw",
+              "bid": [
+                {
+                  "id": "bid-imp-1",
+                  "impid": "imp-1",
+                  "price": 1.5,
+                  "adm": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=${AUCTION_PRICE}&h=1\"]}",
+                  "crid": "crid-1",
+                  "adomain": [
+                    "advertiser.com"
+                  ],
+                  "mtype": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expectedBidResponses": [
+    {
+      "currency": "USD",
+      "bids": [
+        {
+          "bid": {
+            "id": "bid-imp-1",
+            "impid": "imp-1",
+            "price": 1.5,
+            "adm": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=1.5&h=1\"]}",
+            "crid": "crid-1",
+            "adomain": [
+              "advertiser.com"
+            ],
+            "mtype": 4
+          },
+          "type": "native"
+        }
+      ]
+    }
+  ]
+}
