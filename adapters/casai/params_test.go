@@ -35,6 +35,7 @@ func TestInvalidParams(t *testing.T) {
 }
 
 var validParams = []string{
+	`{"supplyid": "testSupplyId1"}`,
 	`{"supplyid": "NID52iOxXk53mKpg7pW4", "region": "us"}`,
 	`{"supplyid": "d2giok5jrphilkxtxdmn", "region": "eu"}`,
 	`{"supplyid": "A", "region": "sgp"}`,
@@ -48,7 +49,6 @@ var invalidParams = []string{
 	`5`,
 	`[]`,
 	`{}`,
-	`{"supplyid": "testSupplyId1"}`,
 	`{"region": "us"}`,
 	`{"supplyid": "", "region": "us"}`,
 	`{"supplyid": 42, "region": "us"}`,
@@ -62,5 +62,6 @@ var invalidParams = []string{
 	`{"supplyid": "testSupplyId1", "region": "asia"}`,
 	`{"supplyid": "testSupplyId1", "region": "US"}`,
 	`{"supplyid": "testSupplyId1", "region": ""}`,
+	`{"supplyid": "testSupplyId1", "region": null}`,
 	`{"supplyId": "testSupplyId1", "region": "us"}`,
 }

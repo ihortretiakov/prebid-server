@@ -22,6 +22,9 @@ import (
 // bidderCurrency is the only currency the CAS.AI exchange trades in.
 const bidderCurrency = "USD"
 
+// defaultRegion is the data center of a supply ID that comes without the region param.
+const defaultRegion = "us"
+
 type adapter struct {
 	endpoint *template.Template
 }
@@ -89,6 +92,10 @@ func parseImpExt(imp *openrtb2.Imp) (*openrtb_ext.ExtImpCasai, json.RawMessage, 
 		return nil, nil, &errortypes.BadInput{
 			Message: fmt.Sprintf("imp %s: unable to parse imp.ext.bidder: %s", imp.ID, err.Error()),
 		}
+	}
+
+	if params.Region == "" {
+		params.Region = defaultRegion
 	}
 
 	delete(ext, "bidder")

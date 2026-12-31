@@ -1,4 +1,4 @@
-# {{.Region}} comes from the casai.region imp param: us, eu or sgp.
+# {{.Region}} comes from the optional casai.region imp param: us (default), eu or sgp.
 endpoint: "https://lb-{{.Region}}.cas-ads.xyz?supplyId={{.SupplyId}}"
 geoscope:
   - global

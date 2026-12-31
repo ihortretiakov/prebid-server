@@ -12,8 +12,8 @@
     "region": {
       "type": "string",
       "enum": ["us", "eu", "sgp"],
-      "description": "CAS.AI data center to send the requests to, provided by CAS.AI with the supply ID"
+      "description": "CAS.AI data center that serves the supply ID, provided by CAS.AI with the supply ID. Optional; defaults to us."
     }
   },
-  "required": ["supplyid", "region"]
+  "required": ["supplyid"]
 }
