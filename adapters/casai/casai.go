@@ -221,12 +221,21 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 			resolvePriceMacro(bid)
 			bidderResponse.Bids = append(bidderResponse.Bids, &adapters.TypedBid{
 				Bid:     bid,
+				BidMeta: getBidMeta(bid),
 				BidType: bidType,
 			})
 		}
 	}
 
 	return bidderResponse, errs
+}
+
+// getBidMeta returns the advertiser domains of the bid, or nil when it has none.
+func getBidMeta(bid *openrtb2.Bid) *openrtb_ext.ExtBidPrebidMeta {
+	if len(bid.ADomain) == 0 {
+		return nil
+	}
+	return &openrtb_ext.ExtBidPrebidMeta{AdvertiserDomains: bid.ADomain}
 }
 
 // getBidType reads the media type from bid.mtype. A response without it gets the media type of the

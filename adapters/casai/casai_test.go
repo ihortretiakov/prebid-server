@@ -2,6 +2,7 @@ package casai
 
 import (
 	"encoding/json"
+	"net/http"
 	"testing"
 
 	"github.com/prebid/openrtb/v20/openrtb2"
@@ -55,4 +56,45 @@ func TestMakeRequestsKeepsIncomingRequest(t *testing.T) {
 	after, err := json.Marshal(request)
 	require.NoError(t, err)
 	assert.JSONEq(t, string(before), string(after))
+}
+
+// The JSON tests do not compare the bid metadata.
+func TestMakeBidsSetsAdvertiserDomains(t *testing.T) {
+	bidder, buildErr := Builder(openrtb_ext.BidderCasai, config.Adapter{Endpoint: testEndpoint}, config.Server{})
+	require.NoError(t, buildErr)
+
+	testCases := []struct {
+		name     string
+		bid      string
+		expected *openrtb_ext.ExtBidPrebidMeta
+	}{
+		{
+			name:     "adomain present",
+			bid:      `{"id":"bid-1","impid":"imp-1","price":1.5,"mtype":1,"adomain":["advertiser.com","brand.com"]}`,
+			expected: &openrtb_ext.ExtBidPrebidMeta{AdvertiserDomains: []string{"advertiser.com", "brand.com"}},
+		},
+		{
+			name:     "adomain empty",
+			bid:      `{"id":"bid-1","impid":"imp-1","price":1.5,"mtype":1,"adomain":[]}`,
+			expected: nil,
+		},
+		{
+			name:     "adomain missing",
+			bid:      `{"id":"bid-1","impid":"imp-1","price":1.5,"mtype":1}`,
+			expected: nil,
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			response, errs := bidder.MakeBids(&openrtb2.BidRequest{}, &adapters.RequestData{}, &adapters.ResponseData{
+				StatusCode: http.StatusOK,
+				Body:       []byte(`{"id":"test-request-id","cur":"USD","seatbid":[{"bid":[` + tc.bid + `]}]}`),
+			})
+
+			require.Empty(t, errs)
+			require.Len(t, response.Bids, 1)
+			assert.Equal(t, tc.expected, response.Bids[0].BidMeta)
+		})
+	}
 }

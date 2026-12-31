@@ -20,7 +20,3 @@ capabilities:
       - banner
       - video
       - native
-userSync:
-  redirect:
-    url: "https://sync.thecas.xyz/sync?nid=cHJlYmlkLWNhc2Fp&gdpr={{.GDPR}}&gdpr_consent={{.GDPRConsent}}&us_privacy={{.USPrivacy}}&gpp={{.GPP}}&gpp_sid={{.GPPSID}}&rds={{.RedirectURL}}"
-    userMacro: "[PARTNERID]"
