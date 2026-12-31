@@ -1,10 +1,6 @@
 {
   "mockBidRequest": {
     "id": "test-request-id",
-    "device": {
-      "ua": "test-user-agent",
-      "ip": "123.123.123.123"
-    },
     "site": {
       "domain": "example.com",
       "page": "https://example.com/article"
@@ -22,8 +18,7 @@
         },
         "ext": {
           "bidder": {
-            "supplyid": "testSupplyId1",
-            "region": "us"
+            "supplyid": "testSupplyId1"
           }
         }
       }
@@ -46,10 +41,6 @@
         ],
         "body": {
           "id": "test-request-id",
-          "device": {
-            "ua": "test-user-agent",
-            "ip": "123.123.123.123"
-          },
           "site": {
             "domain": "example.com",
             "page": "https://example.com/article"
@@ -73,41 +64,10 @@
         }
       },
       "mockResponse": {
-        "status": 200,
-        "body": {
-          "id": "test-request-id",
-          "cur": "USD",
-          "seatbid": [
-            {
-              "seat": "MTAw",
-              "bid": [
-                {
-                  "id": "bid-imp-9",
-                  "impid": "imp-9",
-                  "price": 1.5,
-                  "adm": "x",
-                  "crid": "crid-1",
-                  "adomain": [
-                    "advertiser.com"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
+        "status": 204,
+        "body": {}
       }
     }
   ],
-  "expectedBidResponses": [
-    {
-      "currency": "USD",
-      "bids": []
-    }
-  ],
-  "expectedMakeBidsErrors": [
-    {
-      "value": "unable to find the media type of the bid for impression imp-9",
-      "comparison": "literal"
-    }
-  ]
+  "expectedBidResponses": []
 }

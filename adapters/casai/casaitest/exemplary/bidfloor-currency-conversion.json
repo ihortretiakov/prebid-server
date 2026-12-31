@@ -56,6 +56,12 @@
           ],
           "Accept": [
             "application/json"
+          ],
+          "User-Agent": [
+            "test-user-agent"
+          ],
+          "X-Forwarded-For": [
+            "123.123.123.123"
           ]
         },
         "impIDs": [

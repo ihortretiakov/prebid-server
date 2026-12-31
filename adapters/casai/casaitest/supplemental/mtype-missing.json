@@ -12,9 +12,13 @@
     "imp": [
       {
         "id": "imp-1",
-        "native": {
-          "request": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"required\":1,\"title\":{\"len\":80}}]}",
-          "ver": "1.2"
+        "banner": {
+          "format": [
+            {
+              "w": 300,
+              "h": 250
+            }
+          ]
         },
         "ext": {
           "bidder": {
@@ -35,6 +39,12 @@
           ],
           "Accept": [
             "application/json"
+          ],
+          "User-Agent": [
+            "test-user-agent"
+          ],
+          "X-Forwarded-For": [
+            "123.123.123.123"
           ]
         },
         "impIDs": [
@@ -53,9 +63,13 @@
           "imp": [
             {
               "id": "imp-1",
-              "native": {
-                "request": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"required\":1,\"title\":{\"len\":80}}]}",
-                "ver": "1.2"
+              "banner": {
+                "format": [
+                  {
+                    "w": 300,
+                    "h": 250
+                  }
+                ]
               }
             }
           ],
@@ -77,7 +91,7 @@
                   "id": "bid-imp-1",
                   "impid": "imp-1",
                   "price": 1.5,
-                  "adm": "{\"native\":{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=${AUCTION_PRICE}&h=1\"]}}",
+                  "adm": "<div>ad</div>",
                   "crid": "crid-1",
                   "adomain": [
                     "advertiser.com"
@@ -93,21 +107,13 @@
   "expectedBidResponses": [
     {
       "currency": "USD",
-      "bids": [
-        {
-          "bid": {
-            "id": "bid-imp-1",
-            "impid": "imp-1",
-            "price": 1.5,
-            "adm": "{\"ver\":\"1.2\",\"assets\":[{\"id\":1,\"title\":{\"text\":\"Ad title\"}}],\"link\":{\"url\":\"https://advertiser.com\",\"clicktrackers\":[\"https://t.example.com/click?h=1\"]},\"imptrackers\":[\"https://t.example.com/eventTracker?sp=1.5&h=1\"]}",
-            "crid": "crid-1",
-            "adomain": [
-              "advertiser.com"
-            ]
-          },
-          "type": "native"
-        }
-      ]
+      "bids": []
+    }
+  ],
+  "expectedMakeBidsErrors": [
+    {
+      "value": "unsupported mtype 0 for impression imp-1",
+      "comparison": "literal"
     }
   ]
 }

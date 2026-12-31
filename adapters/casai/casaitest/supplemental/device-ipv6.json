@@ -3,7 +3,7 @@
     "id": "test-request-id",
     "device": {
       "ua": "test-user-agent",
-      "ip": "123.123.123.123"
+      "ipv6": "2001:db8::1"
     },
     "site": {
       "domain": "example.com",
@@ -22,8 +22,7 @@
         },
         "ext": {
           "bidder": {
-            "supplyid": "testSupplyId1",
-            "region": "us"
+            "supplyid": "testSupplyId1"
           }
         }
       }
@@ -39,6 +38,12 @@
           ],
           "Accept": [
             "application/json"
+          ],
+          "User-Agent": [
+            "test-user-agent"
+          ],
+          "X-Forwarded-For": [
+            "2001:db8::1"
           ]
         },
         "impIDs": [
@@ -48,7 +53,7 @@
           "id": "test-request-id",
           "device": {
             "ua": "test-user-agent",
-            "ip": "123.123.123.123"
+            "ipv6": "2001:db8::1"
           },
           "site": {
             "domain": "example.com",
@@ -73,49 +78,10 @@
         }
       },
       "mockResponse": {
-        "status": 200,
-        "body": {
-          "id": "test-request-id",
-          "cur": "USD",
-          "seatbid": [
-            {
-              "seat": "MTAw",
-              "bid": [
-                {
-                  "id": "bid-imp-1",
-                  "impid": "imp-1",
-                  "price": 1.5,
-                  "adm": "<div>ad</div>",
-                  "crid": "crid-1",
-                  "adomain": [
-                    "advertiser.com"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
+        "status": 204,
+        "body": {}
       }
     }
   ],
-  "expectedBidResponses": [
-    {
-      "currency": "USD",
-      "bids": [
-        {
-          "bid": {
-            "id": "bid-imp-1",
-            "impid": "imp-1",
-            "price": 1.5,
-            "adm": "<div>ad</div>",
-            "crid": "crid-1",
-            "adomain": [
-              "advertiser.com"
-            ]
-          },
-          "type": "banner"
-        }
-      ]
-    }
-  ]
+  "expectedBidResponses": []
 }

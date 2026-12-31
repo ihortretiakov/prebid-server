@@ -137,7 +137,7 @@ func (a *adapter) buildEndpointURL(params *openrtb_ext.ExtImpCasai) (string, err
 // splitByMediaType returns one copy of the impression for each of its media types.
 func splitByMediaType(imp openrtb2.Imp) []openrtb2.Imp {
 	base := imp
-	base.Banner, base.Video, base.Audio, base.Native = nil, nil, nil, nil
+	base.Banner, base.Video, base.Native = nil, nil, nil
 
 	var imps []openrtb2.Imp
 	if imp.Banner != nil {
@@ -167,17 +167,34 @@ func makeRequest(request openrtb2.BidRequest, imp openrtb2.Imp, uri string) (*ad
 		return nil, err
 	}
 
-	headers := http.Header{}
-	headers.Set("Content-Type", "application/json;charset=utf-8")
-	headers.Set("Accept", "application/json")
-
 	return &adapters.RequestData{
 		Method:  http.MethodPost,
 		Uri:     uri,
 		Body:    body,
-		Headers: headers,
+		Headers: getHeaders(request.Device),
 		ImpIDs:  openrtb_ext.GetImpIDs(request.Imp),
 	}, nil
+}
+
+// getHeaders returns the request headers, with the User-Agent and the IP of the device when they are known.
+func getHeaders(device *openrtb2.Device) http.Header {
+	headers := http.Header{}
+	headers.Set("Content-Type", "application/json;charset=utf-8")
+	headers.Set("Accept", "application/json")
+
+	if device == nil {
+		return headers
+	}
+
+	if device.UA != "" {
+		headers.Set("User-Agent", device.UA)
+	}
+	if device.IP != "" {
+		headers.Set("X-Forwarded-For", device.IP)
+	} else if device.IPv6 != "" {
+		headers.Set("X-Forwarded-For", device.IPv6)
+	}
+	return headers
 }
 
 // MakeBids converts the CAS.AI response into Prebid Server bids.
@@ -205,7 +222,7 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, requestData *adapters.R
 	var errs []error
 	for seatBid := range iterutil.SlicePointerValues(response.SeatBid) {
 		for bid := range iterutil.SlicePointerValues(seatBid.Bid) {
-			bidType, err := getBidType(bid, requestData)
+			bidType, err := getBidType(bid)
 			if err != nil {
 				errs = append(errs, err)
 				continue
@@ -238,10 +255,8 @@ func getBidMeta(bid *openrtb2.Bid) *openrtb_ext.ExtBidPrebidMeta {
 	return &openrtb_ext.ExtBidPrebidMeta{AdvertiserDomains: bid.ADomain}
 }
 
-// getBidType reads the media type from bid.mtype. A response without it gets the media type of the
-// impression in the sent request, which always has exactly one. The CAS.AI exchange sets mtype, so
-// the sent request is parsed only when it is missing.
-func getBidType(bid *openrtb2.Bid, requestData *adapters.RequestData) (openrtb_ext.BidType, error) {
+// getBidType reads the media type from bid.mtype, which the CAS.AI exchange always sets.
+func getBidType(bid *openrtb2.Bid) (openrtb_ext.BidType, error) {
 	switch bid.MType {
 	case openrtb2.MarkupBanner:
 		return openrtb_ext.BidTypeBanner, nil
@@ -249,39 +264,10 @@ func getBidType(bid *openrtb2.Bid, requestData *adapters.RequestData) (openrtb_e
 		return openrtb_ext.BidTypeVideo, nil
 	case openrtb2.MarkupNative:
 		return openrtb_ext.BidTypeNative, nil
-	case 0:
-		return getSentMediaType(bid, requestData)
 	default:
 		return "", &errortypes.BadServerResponse{
 			Message: fmt.Sprintf("unsupported mtype %d for impression %s", bid.MType, bid.ImpID),
 		}
-	}
-}
-
-func getSentMediaType(bid *openrtb2.Bid, requestData *adapters.RequestData) (openrtb_ext.BidType, error) {
-	var sentRequest struct {
-		Imp []openrtb2.Imp `json:"imp"`
-	}
-	if err := jsonutil.Unmarshal(requestData.Body, &sentRequest); err != nil {
-		return "", err
-	}
-
-	for imp := range iterutil.SlicePointerValues(sentRequest.Imp) {
-		if imp.ID != bid.ImpID {
-			continue
-		}
-		switch {
-		case imp.Banner != nil:
-			return openrtb_ext.BidTypeBanner, nil
-		case imp.Video != nil:
-			return openrtb_ext.BidTypeVideo, nil
-		case imp.Native != nil:
-			return openrtb_ext.BidTypeNative, nil
-		}
-	}
-
-	return "", &errortypes.BadServerResponse{
-		Message: fmt.Sprintf("unable to find the media type of the bid for impression %s", bid.ImpID),
 	}
 }
 
